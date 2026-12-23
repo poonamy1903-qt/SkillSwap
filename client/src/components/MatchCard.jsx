@@ -19,19 +19,20 @@ export default function MatchCard({ match, onSendRequest, compact = false }) {
   const learnList = (candidate.learnSkills || []).slice(0, compact ? 2 : 6);
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow">
-      <div>
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">
-              {getInitials(candidate.name)}
-            </div>
-            <div className="min-w-0">
-              <h3 className="truncate text-sm font-bold text-slate-900">{candidate.name}</h3>
-              <RatingStars value={averageRating} count={totalReviews} showValue />
-            </div>
+    <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow">
+      <div className="min-w-0">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">
+            {getInitials(candidate.name)}
           </div>
           <MatchBadge type={type} direction={direction} />
+        </div>
+
+        <div className="mt-2.5 min-w-0">
+          <h3 className="truncate text-sm font-bold text-slate-900">{candidate.name}</h3>
+          <div className="mt-0.5">
+            <RatingStars value={averageRating} count={totalReviews} showValue />
+          </div>
         </div>
 
         {candidate.bio && (

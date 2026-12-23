@@ -53,7 +53,7 @@ export default function RatingStars({
         })}
       </div>
       {showValue && (
-        <span className="ml-1 text-xs font-medium text-slate-600">
+        <span className="ml-1 whitespace-nowrap text-xs font-medium text-slate-600">
           {count === 0 ? "No reviews" : `${Number(value).toFixed(1)}`}
           {typeof count === "number" && count > 0 ? ` (${count})` : ""}
         </span>

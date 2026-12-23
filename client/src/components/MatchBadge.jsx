@@ -3,8 +3,8 @@ import { ArrowLeftRight, ArrowRight } from "lucide-react";
 export default function MatchBadge({ type, direction }) {
   if (type === "perfect") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-        <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+        <ArrowLeftRight className="h-3 w-3 shrink-0" aria-hidden="true" />
         Perfect Match
       </span>
     );
@@ -18,8 +18,8 @@ export default function MatchBadge({ type, direction }) {
         : "Partial Match";
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
-      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+      <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
       {label}
     </span>
   );
