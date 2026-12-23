@@ -83,16 +83,18 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">My Profile</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold tracking-tight text-[#292936]">
+            My Skills & Profile
+          </h1>
+          <p className="mt-1 text-sm text-[#777782]">
             Keep your bio and skills updated so SkillSwap finds accurate matches.
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-right">
-          <p className="text-xs font-medium text-slate-500">Your Rating</p>
+        <div className="rounded-xl border border-[#E9E7E2] bg-white px-4 py-2.5 text-right">
+          <p className="text-xs font-medium text-[#777782]">Your Rating</p>
           <div className="mt-0.5">
             <RatingStars
               value={reviewSummary.averageRating}
@@ -105,23 +107,23 @@ export default function ProfilePage() {
 
       <form
         onSubmit={handleSave}
-        className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7"
+        className="mt-6 space-y-6 rounded-xl border border-[#E9E7E2] bg-white p-6 shadow-[0_1px_2px_rgba(41,41,54,0.04)] sm:p-7"
       >
         <ErrorMessage message={error || skillError} />
 
         {success && (
           <div
-            className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="flex items-center gap-2 rounded-xl border border-[#DCD5F4] bg-[#E9E5F8] px-4 py-3 text-sm text-[#453B9E]"
             role="status"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{success}</span>
           </div>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="profile-name" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="profile-name" className="block text-sm font-medium text-[#292936]">
               Full name
             </label>
             <input
@@ -131,27 +133,27 @@ export default function ProfilePage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="mt-1 w-full rounded-lg border border-[#E9E7E2] px-3.5 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
             />
           </div>
 
           <div>
-            <label htmlFor="profile-email" className="block text-sm font-medium text-slate-700">
-              Email <span className="font-normal text-slate-400">(read-only)</span>
+            <label htmlFor="profile-email" className="block text-sm font-medium text-[#292936]">
+              Email <span className="font-normal text-[#777782]">(read-only)</span>
             </label>
             <input
               id="profile-email"
               type="email"
               disabled
               value={user?.email || ""}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-sm text-slate-600"
+              className="mt-1 w-full rounded-lg border border-[#E9E7E2] bg-[#F7F6F2] px-3.5 py-2 text-sm text-[#777782]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="profile-bio" className="block text-sm font-medium text-slate-700">
-            Short bio
+          <label htmlFor="profile-bio" className="block text-sm font-medium text-[#292936]">
+            Short introduction
           </label>
           <textarea
             id="profile-bio"
@@ -160,14 +162,14 @@ export default function ProfilePage() {
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             placeholder="Share your background, goals, or preferred learning style..."
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="mt-1 w-full rounded-lg border border-[#E9E7E2] px-3.5 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
           />
-          <p className="mt-1 text-right text-xs text-slate-400">{bio.length}/400</p>
+          <p className="mt-1 text-right text-xs text-[#777782]">{bio.length}/400</p>
         </div>
 
         {/* Skills I can teach */}
         <div>
-          <label htmlFor="teach-skill-input" className="block text-sm font-semibold text-slate-800">
+          <label htmlFor="teach-skill-input" className="block text-sm font-semibold text-[#292936]">
             Skills I can teach
           </label>
           <div className="mt-2 flex gap-2">
@@ -183,14 +185,14 @@ export default function ProfilePage() {
                 }
               }}
               placeholder="e.g. React, Python, SQL"
-              className="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="flex-1 rounded-lg border border-[#E9E7E2] px-3.5 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
             />
             <button
               type="button"
               onClick={() =>
                 addSkill(teachInput, teachSkills, setTeachSkills, setTeachInput, "teach")
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DCD5F4] bg-[#E9E5F8] px-3.5 py-2 text-sm font-semibold text-[#453B9E] transition hover:bg-[#DCD5F4]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add
@@ -198,7 +200,7 @@ export default function ProfilePage() {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {teachSkills.length === 0 ? (
-              <p className="text-xs text-slate-500">No teaching skills added yet.</p>
+              <p className="text-xs text-[#777782]">No teaching skills added yet.</p>
             ) : (
               teachSkills.map((skill) => (
                 <SkillTag
@@ -216,7 +218,7 @@ export default function ProfilePage() {
 
         {/* Skills I want to learn */}
         <div>
-          <label htmlFor="learn-skill-input" className="block text-sm font-semibold text-slate-800">
+          <label htmlFor="learn-skill-input" className="block text-sm font-semibold text-[#292936]">
             Skills I want to learn
           </label>
           <div className="mt-2 flex gap-2">
@@ -232,14 +234,14 @@ export default function ProfilePage() {
                 }
               }}
               placeholder="e.g. Node.js, UI Design, Docker"
-              className="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="flex-1 rounded-lg border border-[#E9E7E2] px-3.5 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
             />
             <button
               type="button"
               onClick={() =>
                 addSkill(learnInput, learnSkills, setLearnSkills, setLearnInput, "learn")
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3.5 py-2 text-sm font-semibold text-brand-800 transition hover:bg-brand-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#F6D5CC] bg-[#FDF0EC] px-3.5 py-2 text-sm font-semibold text-[#A84D3A] transition hover:bg-[#F9E1DA]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add
@@ -247,7 +249,7 @@ export default function ProfilePage() {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {learnSkills.length === 0 ? (
-              <p className="text-xs text-slate-500">No learning skills added yet.</p>
+              <p className="text-xs text-[#777782]">No learning skills added yet.</p>
             ) : (
               learnSkills.map((skill) => (
                 <SkillTag
@@ -263,11 +265,11 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-end border-t border-slate-100 pt-4">
+        <div className="flex items-center justify-end border-t border-[#E9E7E2] pt-4">
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-[#6257C8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5146B5] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save Profile"}
           </button>

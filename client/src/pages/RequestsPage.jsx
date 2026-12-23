@@ -80,16 +80,16 @@ export default function RequestsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Exchange Requests</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold tracking-tight text-[#292936]">My Exchanges</h1>
+        <p className="mt-1 text-sm text-[#777782]">
           Manage incoming and outgoing requests through the mutual completion workflow.
         </p>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#E9E7E2] bg-white p-1">
           {TYPE_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -97,8 +97,8 @@ export default function RequestsPage() {
               onClick={() => setTypeFilter(tab.id)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                 typeFilter === tab.id
-                  ? "bg-brand-600 text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#6257C8] text-white"
+                  : "text-[#777782] hover:text-[#292936]"
               }`}
             >
               {tab.label}
@@ -114,8 +114,8 @@ export default function RequestsPage() {
               onClick={() => setStatusFilter(status)}
               className={`rounded-full border px-3 py-1 text-xs font-medium capitalize transition ${
                 statusFilter === status
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  ? "border-[#252638] bg-[#252638] text-white"
+                  : "border-[#E9E7E2] bg-white text-[#777782] hover:text-[#292936]"
               }`}
             >
               {status}
@@ -126,10 +126,10 @@ export default function RequestsPage() {
 
       {success && (
         <div
-          className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-5 flex items-center gap-2 rounded-xl border border-[#DCD5F4] bg-[#E9E5F8] px-4 py-3 text-sm text-[#453B9E]"
           role="status"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       )}
@@ -140,20 +140,20 @@ export default function RequestsPage() {
 
       {loading ? (
         <div className="mt-6">
-          <LoadingState label="Loading requests..." />
+          <LoadingState label="Loading exchanges..." />
         </div>
       ) : requests.length === 0 ? (
         <div className="mt-6">
           <EmptyState
             icon={Inbox}
             title="No requests match your filters"
-            description="Send a request to a compatible peer from Find Matches or clear your filters."
+            description="Send a request to a compatible peer from Discover People or clear your filters."
             action={
               <Link
                 to="/matches"
-                className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+                className="rounded-lg bg-[#6257C8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#5146B5]"
               >
-                Find Matches
+                Discover People
               </Link>
             }
           />

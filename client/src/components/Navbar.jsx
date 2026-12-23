@@ -4,11 +4,11 @@ import { ArrowLeftRight, LogOut, Menu, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const NAV_LINKS = [
-  { to: "/dashboard", label: "Dashboard" },
-  { to: "/matches", label: "Find Matches" },
-  { to: "/requests", label: "Requests" },
+  { to: "/dashboard", label: "Overview" },
+  { to: "/matches", label: "Discover People" },
+  { to: "/requests", label: "My Exchanges" },
   { to: "/reviews", label: "Reviews" },
-  { to: "/profile", label: "My Profile" },
+  { to: "/profile", label: "My Skills" },
 ];
 
 export default function Navbar() {
@@ -25,18 +25,18 @@ export default function Navbar() {
   const linkClass = ({ isActive }) =>
     `rounded-lg px-3 py-2 text-sm font-medium transition ${
       isActive
-        ? "bg-brand-50 text-brand-700"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        ? "bg-[#E9E5F8] text-[#6257C8]"
+        : "text-[#777782] hover:bg-white hover:text-[#292936]"
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-[#E9E7E2] bg-[#F7F6F2]/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           to={isAuthenticated ? "/dashboard" : "/"}
-          className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900"
+          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#292936]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#252638] text-white">
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>SkillSwap</span>
@@ -53,13 +53,13 @@ export default function Navbar() {
             </nav>
 
             <div className="hidden items-center gap-3 md:flex">
-              <span className="text-sm font-medium text-slate-700">
+              <span className="text-sm font-medium text-[#292936]">
                 {user?.name?.split(" ")[0]}
               </span>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9E7E2] bg-white px-3 py-1.5 text-sm font-medium text-[#292936] transition hover:bg-slate-50"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Logout
@@ -71,22 +71,22 @@ export default function Navbar() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+              className="rounded-lg p-2 text-[#292936] hover:bg-white md:hidden"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </>
         ) : (
-          <nav className="flex items-center gap-2" aria-label="Auth navigation">
+          <nav className="flex items-center gap-2.5" aria-label="Auth navigation">
             <Link
               to="/login"
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-[#292936] transition hover:bg-white"
             >
-              Login
+              Sign in
             </Link>
             <Link
               to="/register"
-              className="rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+              className="rounded-lg bg-[#6257C8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#5146B5]"
             >
               Get Started
             </Link>
@@ -95,7 +95,7 @@ export default function Navbar() {
       </div>
 
       {isAuthenticated && menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-[#E9E7E2] bg-white px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -110,7 +110,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-2 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="mt-2 flex items-center gap-2 rounded-lg border border-[#E9E7E2] px-3 py-2 text-left text-sm font-medium text-[#292936]"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               Logout

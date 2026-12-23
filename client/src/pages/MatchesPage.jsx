@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Compass, X } from "lucide-react";
+import { CheckCircle2, Compass, Search, X } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import api, { getErrorMessage } from "../api/axios";
 import EmptyState from "../components/EmptyState";
 import ErrorMessage from "../components/ErrorMessage";
 import LoadingState from "../components/LoadingState";
 import MatchCard from "../components/MatchCard";
+import ProfilePreviewModal from "../components/ProfilePreviewModal";
 import SendRequestModal from "../components/SendRequestModal";
 import { useAuth } from "../context/AuthContext";
 
@@ -20,12 +21,18 @@ export default function MatchesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryText = (searchParams.get("q") || "").trim();
 
+  const [localSearch, setLocalSearch] = useState(queryText);
   const [matches, setMatches] = useState([]);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedMatch, setSelectedMatch] = useState(null);
+  const [previewMatch, setPreviewMatch] = useState(null);
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    setLocalSearch(queryText);
+  }, [queryText]);
 
   const loadMatches = useCallback(async () => {
     setLoading(true);
@@ -44,7 +51,7 @@ export default function MatchesPage() {
     loadMatches();
   }, [loadMatches]);
 
-  const queryLower = queryText.toLowerCase();
+  const queryLower = localSearch.trim().toLowerCase();
   const searchedMatches = queryLower
     ? matches.filter((m) => {
         const nameMatch = m.candidate.name?.toLowerCase().includes(queryLower);
@@ -68,9 +75,9 @@ export default function MatchesPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Find Matches</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Calculated on the server from normalized teach and learn skills.
+          <h1 className="text-2xl font-bold tracking-tight text-[#292936]">Discover People</h1>
+          <p className="mt-1 text-sm text-[#777782]">
+            Compatible peers ranked by normalized teach and learn skills.
           </p>
         </div>
 
@@ -88,10 +95,10 @@ export default function MatchesPage() {
                 key={item.id}
                 type="button"
                 onClick={() => setFilter(item.id)}
-                className={`rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? "border-[#272765] bg-[#272765] text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                    ? "border-[#252638] bg-[#252638] text-white"
+                    : "border-[#E9E7E2] bg-white text-[#777782] hover:text-[#292936]"
                 }`}
               >
                 {item.label} ({count})
@@ -101,33 +108,46 @@ export default function MatchesPage() {
         </div>
       </div>
 
-      {queryText && (
-        <div className="mt-4 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-800">
-            Search: “{queryText}”
-            <button
-              type="button"
-              onClick={() => setSearchParams({})}
-              aria-label="Clear search filter"
-              className="rounded-full p-0.5 hover:bg-indigo-100"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          </span>
-        </div>
-      )}
+      {/* Inline search */}
+      <div className="mt-5 flex items-center gap-2 rounded-xl border border-[#E9E7E2] bg-white px-3.5 py-2 shadow-[0_1px_2px_rgba(41,41,54,0.04)]">
+        <Search className="h-4 w-4 shrink-0 text-[#777782]" aria-hidden="true" />
+        <input
+          type="search"
+          value={localSearch}
+          onChange={(e) => {
+            setLocalSearch(e.target.value);
+            if (!e.target.value.trim() && queryText) setSearchParams({});
+          }}
+          placeholder="Filter by name or skill (e.g. React, Python, Priya)..."
+          aria-label="Filter matches by name or skill"
+          className="w-full bg-transparent text-sm text-[#292936] placeholder:text-[#777782]/70 focus:outline-none"
+        />
+        {localSearch && (
+          <button
+            type="button"
+            onClick={() => {
+              setLocalSearch("");
+              setSearchParams({});
+            }}
+            aria-label="Clear search"
+            className="rounded-lg p-1 text-[#777782] hover:bg-[#F7F6F2] hover:text-[#292936]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
 
       {success && (
         <div
-          className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-[#DCD5F4] bg-[#E9E5F8] px-4 py-3 text-sm text-[#453B9E]"
           role="status"
         >
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{success}</span>
           </div>
           <Link to="/requests" className="text-xs font-semibold underline">
-            View Requests
+            View Exchanges
           </Link>
         </div>
       )}
@@ -158,7 +178,7 @@ export default function MatchesPage() {
               matches.length === 0 ? (
                 <Link
                   to="/profile"
-                  className="rounded-xl bg-[#272765] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1e1e52]"
+                  className="rounded-lg bg-[#6257C8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#5146B5]"
                 >
                   Update My Skills
                 </Link>
@@ -167,9 +187,10 @@ export default function MatchesPage() {
                   type="button"
                   onClick={() => {
                     setFilter("all");
+                    setLocalSearch("");
                     setSearchParams({});
                   }}
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-[#E9E7E2] bg-white px-4 py-2 text-sm font-semibold text-[#292936] hover:bg-[#F7F6F2]"
                 >
                   Reset Filters
                 </button>
@@ -179,17 +200,30 @@ export default function MatchesPage() {
         </div>
       ) : (
         <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredMatches.map((match) => (
+          {filteredMatches.map((match, idx) => (
             <MatchCard
               key={match.candidate._id}
               match={match}
+              accentIndex={idx}
               onSendRequest={(selected) => {
                 setSuccess("");
                 setSelectedMatch(selected);
               }}
+              onViewProfile={(selected) => setPreviewMatch(selected)}
             />
           ))}
         </div>
+      )}
+
+      {previewMatch && (
+        <ProfilePreviewModal
+          match={previewMatch}
+          onClose={() => setPreviewMatch(null)}
+          onSendRequest={(selected) => {
+            setSuccess("");
+            setSelectedMatch(selected);
+          }}
+        />
       )}
 
       {selectedMatch && (

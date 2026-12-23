@@ -83,39 +83,41 @@ export default function ReviewsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Reviews & Ratings</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold tracking-tight text-[#292936]">
+            Reviews & Ratings
+          </h1>
+          <p className="mt-1 text-sm text-[#777782]">
             Review completed exchanges and see feedback from your skill-swap partners.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3 shadow-sm">
+        <div className="flex items-center gap-4 rounded-xl border border-[#E9E7E2] bg-white px-5 py-3 shadow-[0_1px_2px_rgba(41,41,54,0.04)]">
           <div>
-            <p className="text-xs font-medium text-slate-500">Average Rating</p>
+            <p className="text-xs font-medium text-[#777782]">Average Rating</p>
             <div className="mt-0.5 flex items-center gap-2">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-[#292936]">
                 {summary.totalReviews > 0 ? summary.averageRating.toFixed(1) : "—"}
               </span>
               <RatingStars value={summary.averageRating} />
             </div>
           </div>
-          <div className="h-9 w-px bg-slate-200" />
+          <div className="h-9 w-px bg-[#E9E7E2]" />
           <div>
-            <p className="text-xs font-medium text-slate-500">Received</p>
-            <p className="text-2xl font-bold text-slate-900">{summary.totalReviews}</p>
+            <p className="text-xs font-medium text-[#777782]">Received</p>
+            <p className="text-2xl font-bold text-[#292936]">{summary.totalReviews}</p>
           </div>
         </div>
       </div>
 
       {success && (
         <div
-          className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-5 flex items-center gap-2 rounded-xl border border-[#DCD5F4] bg-[#E9E5F8] px-4 py-3 text-sm text-[#453B9E]"
           role="status"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       )}
@@ -132,18 +134,18 @@ export default function ReviewsPage() {
         <div className="mt-6 grid gap-6 lg:grid-cols-5">
           {/* Review Form */}
           <section className="lg:col-span-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                <Star className="h-4 w-4 text-amber-500" aria-hidden="true" />
+            <div className="rounded-xl border border-[#E9E7E2] bg-white p-6 shadow-[0_1px_2px_rgba(41,41,54,0.04)]">
+              <h2 className="flex items-center gap-2 text-base font-bold text-[#292936]">
+                <Star className="h-4 w-4 fill-[#F2D98D] text-[#D4A72C]" aria-hidden="true" />
                 Submit a Review
               </h2>
 
               {completedRequests.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-600">
+                <p className="mt-3 text-sm text-[#777782]">
                   Reviews unlock after an exchange reaches <strong>completed</strong> status via
                   mutual confirmation.{" "}
-                  <Link to="/requests" className="font-semibold text-brand-700 hover:underline">
-                    Go to Requests
+                  <Link to="/requests" className="font-semibold text-[#6257C8] hover:underline">
+                    Go to My Exchanges
                   </Link>
                 </p>
               ) : (
@@ -151,7 +153,7 @@ export default function ReviewsPage() {
                   <div>
                     <label
                       htmlFor="review-request"
-                      className="block text-sm font-medium text-slate-700"
+                      className="block text-sm font-medium text-[#292936]"
                     >
                       Completed exchange
                     </label>
@@ -159,7 +161,7 @@ export default function ReviewsPage() {
                       id="review-request"
                       value={selectedRequestId}
                       onChange={(e) => setSelectedRequestId(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                      className="mt-1 w-full rounded-lg border border-[#E9E7E2] bg-white px-3 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
                     >
                       {completedRequests.map((reqItem) => {
                         const partner = getPartner(reqItem);
@@ -174,7 +176,7 @@ export default function ReviewsPage() {
                   </div>
 
                   <div>
-                    <span className="block text-sm font-medium text-slate-700">Rating</span>
+                    <span className="block text-sm font-medium text-[#292936]">Rating</span>
                     <div className="mt-1.5">
                       <RatingStars value={rating} onChange={setRating} size="lg" />
                     </div>
@@ -183,9 +185,9 @@ export default function ReviewsPage() {
                   <div>
                     <label
                       htmlFor="review-comment"
-                      className="block text-sm font-medium text-slate-700"
+                      className="block text-sm font-medium text-[#292936]"
                     >
-                      Comment <span className="font-normal text-slate-400">(optional)</span>
+                      Comment <span className="font-normal text-[#777782]">(optional)</span>
                     </label>
                     <textarea
                       id="review-comment"
@@ -194,9 +196,9 @@ export default function ReviewsPage() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="How was the learning experience?"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                      className="mt-1 w-full rounded-lg border border-[#E9E7E2] px-3 py-2 text-sm text-[#292936] focus:border-[#6257C8] focus:outline-none focus:ring-2 focus:ring-[#6257C8]/20"
                     />
-                    <p className="mt-1 text-right text-xs text-slate-400">
+                    <p className="mt-1 text-right text-xs text-[#777782]">
                       {comment.length}/1000
                     </p>
                   </div>
@@ -204,11 +206,11 @@ export default function ReviewsPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full rounded-lg bg-[#6257C8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5146B5] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitting ? "Submitting..." : "Submit Review"}
                   </button>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#777782]">
                     Each participant can submit one review per completed exchange.
                   </p>
                 </form>
@@ -218,7 +220,7 @@ export default function ReviewsPage() {
 
           {/* Received Reviews */}
           <section className="lg:col-span-3">
-            <h2 className="mb-3 text-base font-bold text-slate-900">Reviews You Received</h2>
+            <h2 className="mb-3 text-base font-bold text-[#292936]">Reviews You Received</h2>
             {reviews.length === 0 ? (
               <EmptyState
                 icon={MessageSquareText}
@@ -230,15 +232,15 @@ export default function ReviewsPage() {
                 {reviews.map((review) => (
                   <article
                     key={review._id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                    className="rounded-xl border border-[#E9E7E2] bg-white p-5 shadow-[0_1px_2px_rgba(41,41,54,0.04)]"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-semibold text-slate-900">
+                        <h3 className="text-sm font-semibold text-[#292936]">
                           {review.reviewer?.name || "Peer"}
                         </h3>
                         {review.request && (
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-[#777782]">
                             Exchange: {review.request.offeredSkill} ↔{" "}
                             {review.request.wantedSkill}
                           </p>
@@ -246,13 +248,13 @@ export default function ReviewsPage() {
                       </div>
                       <div className="text-right">
                         <RatingStars value={review.rating} />
-                        <p className="mt-0.5 text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs text-[#777782]">
                           {formatDate(review.createdAt)}
                         </p>
                       </div>
                     </div>
                     {review.comment && (
-                      <p className="mt-3 text-sm text-slate-700">{review.comment}</p>
+                      <p className="mt-3 text-sm text-[#292936]">{review.comment}</p>
                     )}
                   </article>
                 ))}

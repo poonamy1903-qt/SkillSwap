@@ -4,6 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    background-color: #F7F6F2;
+    color: #292936;
   }
 }

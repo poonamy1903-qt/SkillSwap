@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
+  Bell,
   Compass,
-  GraduationCap,
-  LayoutDashboard,
   Layers,
+  LayoutDashboard,
   LogOut,
   Menu,
-  Search,
+  Settings,
   Star,
-  User,
+  Users,
   X,
 } from "lucide-react";
 import api from "../api/axios";
@@ -20,10 +20,7 @@ import { getInitials } from "../utils/format";
 export default function AppShell({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const searchInputRef = useRef(null);
-
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [pendingCount, setPendingCount] = useState(0);
 
   useEffect(() => {
@@ -39,24 +36,6 @@ export default function AppShell({ children }) {
     };
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  const handleSearchSubmit = (event) => {
-    event.preventDefault();
-    const trimmed = searchQuery.trim();
-    navigate(trimmed ? `/matches?q=${encodeURIComponent(trimmed)}` : "/matches");
-    setMobileOpen(false);
-  };
-
   const handleLogout = () => {
     logout();
     setMobileOpen(false);
@@ -64,11 +43,11 @@ export default function AppShell({ children }) {
   };
 
   const primaryLinks = [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/matches", label: "Find Matches", icon: Compass },
+    { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
+    { to: "/matches", label: "Discover People", icon: Compass },
     {
       to: "/requests",
-      label: "My Requests",
+      label: "My Exchanges",
       icon: ArrowLeftRight,
       badge: pendingCount > 0 ? pendingCount : null,
     },
@@ -77,27 +56,27 @@ export default function AppShell({ children }) {
   ];
 
   const navClass = ({ isActive }) =>
-    `group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+    `group relative flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
       isActive
-        ? "bg-white/15 text-white shadow-sm ring-1 ring-white/10"
-        : "text-indigo-100/75 hover:bg-white/10 hover:text-white"
+        ? "bg-white/10 text-white"
+        : "text-[#C8C7D6] hover:bg-white/5 hover:text-white"
     }`;
 
   const SidebarContent = () => (
-    <div className="flex h-full flex-col justify-between bg-[#141538] px-4 py-5 text-white">
+    <div className="flex h-full flex-col justify-between bg-[#252638] px-4 py-6 text-white">
       <div>
         <Link
           to="/dashboard"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 px-2 text-lg font-bold tracking-tight text-white"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-md">
-            <ArrowLeftRight className="h-4.5 w-4.5 text-white" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6257C8] text-white">
+            <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>SkillSwap</span>
         </Link>
 
-        <nav className="mt-7 space-y-1.5" aria-label="Sidebar navigation">
+        <nav className="mt-8 space-y-1" aria-label="Sidebar navigation">
           {primaryLinks.map(({ to, label, icon: Icon, badge }) => (
             <NavLink
               key={to}
@@ -105,14 +84,29 @@ export default function AppShell({ children }) {
               onClick={() => setMobileOpen(false)}
               className={navClass}
             >
-              <span className="flex items-center gap-3">
-                <Icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
-                <span>{label}</span>
-              </span>
-              {badge !== null && badge !== undefined && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-indigo-500 px-1.5 text-[11px] font-bold text-white">
-                  {badge}
-                </span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <span
+                      className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#E58B78]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="flex items-center gap-3">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? "text-[#F2D98D]" : "text-[#9B9AAD]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{label}</span>
+                  </span>
+                  {badge !== null && badge !== undefined && (
+                    <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E58B78] px-1.5 text-[11px] font-bold text-[#252638]">
+                      {badge}
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           ))}
@@ -120,23 +114,21 @@ export default function AppShell({ children }) {
 
         <div className="my-5 border-t border-white/10" />
 
-        <nav className="space-y-1.5" aria-label="Account navigation">
-          <NavLink
+        <nav className="space-y-1" aria-label="Account navigation">
+          <Link
             to="/profile"
             onClick={() => setMobileOpen(false)}
-            className={navClass}
+            className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#C8C7D6] transition hover:bg-white/5 hover:text-white"
           >
-            <span className="flex items-center gap-3">
-              <User className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
-              <span>Profile</span>
-            </span>
-          </NavLink>
+            <Settings className="h-4 w-4 shrink-0 text-[#9B9AAD]" aria-hidden="true" />
+            <span>Settings</span>
+          </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-indigo-100/75 transition hover:bg-white/10 hover:text-white"
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-[#C8C7D6] transition hover:bg-white/5 hover:text-white"
           >
-            <LogOut className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+            <LogOut className="h-4 w-4 shrink-0 text-[#9B9AAD]" aria-hidden="true" />
             <span>Logout</span>
           </button>
         </nav>
@@ -145,19 +137,21 @@ export default function AppShell({ children }) {
       <Link
         to="/matches"
         onClick={() => setMobileOpen(false)}
-        className="mt-6 block overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600/90 via-violet-600/90 to-indigo-800 p-4 text-center shadow-lg transition hover:brightness-110"
+        className="mt-6 block rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10"
       >
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
-          <GraduationCap className="h-5 w-5 text-white" aria-hidden="true" />
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9E5F8]/15 text-[#F2D98D]">
+          <Users className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-white">Swap Skills</p>
-        <p className="mt-0.5 text-xs text-indigo-100/80">Learn · Teach · Grow</p>
+        <p className="mt-3 text-sm font-semibold text-white">Exchange Skills, Grow Together</p>
+        <p className="mt-1 text-xs leading-relaxed text-[#A8A7B8]">
+          Learn, teach, and build meaningful peer connections.
+        </p>
       </Link>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen bg-[#f5f6fb]">
+    <div className="flex min-h-screen bg-[#F7F6F2] text-[#292936]">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">
@@ -167,13 +161,9 @@ export default function AppShell({ children }) {
 
       {/* Mobile Sidebar Drawer */}
       {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-        >
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#252638]/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
           <div className="relative z-10 w-64 max-w-[80vw]">
@@ -190,51 +180,46 @@ export default function AppShell({ children }) {
         </div>
       )}
 
-      {/* Main Content Area */}
+      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-30 border-b border-[#E9E7E2] bg-[#F7F6F2]/95 px-4 py-3 backdrop-blur sm:px-8">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-            <div className="flex flex-1 items-center gap-3">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
-                className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+                className="rounded-xl border border-[#E9E7E2] bg-white p-2 text-[#292936] hover:bg-slate-50 lg:hidden"
               >
                 <Menu className="h-5 w-5" />
               </button>
-
-              <form onSubmit={handleSearchSubmit} className="relative w-full max-w-md">
-                <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                  aria-hidden="true"
-                />
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search skills or people..."
-                  aria-label="Search skills or people"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-10 pr-16 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                />
-                <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline-block">
-                  Ctrl + K
-                </kbd>
-              </form>
+              <span className="text-sm font-semibold text-[#292936] lg:hidden">SkillSwap</span>
             </div>
 
-            <Link
-              to="/profile"
-              className="flex items-center gap-2.5 rounded-xl px-2 py-1 transition hover:bg-slate-100"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-bold text-white shadow-sm">
-                {getInitials(user?.name)}
-              </span>
-              <span className="hidden text-sm font-semibold text-slate-800 sm:inline">
-                {user?.name}
-              </span>
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/requests"
+                aria-label="Pending exchange notifications"
+                className="relative rounded-xl border border-[#E9E7E2] bg-white p-2 text-[#777782] transition hover:text-[#292936]"
+              >
+                <Bell className="h-4 w-4" aria-hidden="true" />
+                {pendingCount > 0 && (
+                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#E58B78]" />
+                )}
+              </Link>
+
+              <Link
+                to="/profile"
+                className="flex items-center gap-2.5 rounded-xl border border-[#E9E7E2] bg-white px-2.5 py-1.5 transition hover:border-[#6257C8]/40"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E9E5F8] text-xs font-bold text-[#6257C8]">
+                  {getInitials(user?.name)}
+                </span>
+                <span className="hidden text-xs font-semibold text-[#292936] sm:inline">
+                  {user?.name}
+                </span>
+              </Link>
+            </div>
           </div>
         </header>
 

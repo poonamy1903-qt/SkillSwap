@@ -1,8 +1,8 @@
 const STATUS_STYLES = {
-  pending: "border-amber-200 bg-amber-50 text-amber-800",
-  accepted: "border-sky-200 bg-sky-50 text-sky-800",
-  rejected: "border-rose-200 bg-rose-50 text-rose-800",
-  completed: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  pending: "border-[#F2D98D] bg-[#FCF5DF] text-[#7A5E14]",
+  accepted: "border-[#A9C7DD] bg-[#EAF2F8] text-[#2B5978]",
+  rejected: "border-[#F3C5BB] bg-[#FDF0EC] text-[#A84D3A]",
+  completed: "border-[#DCD5F4] bg-[#E9E5F8] text-[#4E44AE]",
 };
 
 const STATUS_LABELS = {
@@ -16,7 +16,7 @@ export default function StatusBadge({ status }) {
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${
-        STATUS_STYLES[status] || "border-slate-200 bg-slate-100 text-slate-700"
+        STATUS_STYLES[status] || "border-[#E9E7E2] bg-[#F7F6F2] text-[#292936]"
       }`}
     >
       {STATUS_LABELS[status] || status}
